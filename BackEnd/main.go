@@ -1,27 +1,35 @@
 package main
 
 import (
+    "BackEnd/database"
+    "BackEnd/handlers"
+    "BackEnd/middleware"
+    "BackEnd/models"
+    "BackEnd/routes"
     "github.com/gin-contrib/cors"
     "github.com/gin-gonic/gin"
 )
 
 func main() {
+    // 1. Koneksi database
+    database.Connect()
+
+    // 2. Auto migrate tabel
+    database.DB.AutoMigrate(
+        &models.User{},
+    )
+
     r := gin.Default()
 
-    r.Use(cors.New(cors.Config{
-        AllowOrigins: []string{
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-        },
-        AllowMethods: []string{"GET", "POST", "PUT", "DELETE"},
-        AllowHeaders: []string{"Origin", "Content-Type"},
-    }))
+    // 3. CORS (cukup satu, pakai middleware)
+    r.Use(cors.New(middleware.CorsConfig()))
+
+    // 4. Setup routes
+    routes.Setup(r)
 
     api := r.Group("/api")
     {
-        api.GET("/hello", func(c *gin.Context) {  // ← h kecil
-            c.JSON(200, gin.H{"message": "Hello dari Gin!"})
-        })
+        api.POST("/login", handlers.Login)
     }
 
     r.Run(":8080")
