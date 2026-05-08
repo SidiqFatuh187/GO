@@ -24,17 +24,24 @@
           {{ item.label }}
         </a>
       </nav>
-
       <!-- User -->
       <div class="px-4 py-4" style="border-top:1px solid rgba(201,168,76,0.1)">
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3 mb-3">
           <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold"
-               style="background:linear-gradient(135deg,#c9a84c,#e8c97a); color:#0a0906">A</div>
+              style="background:linear-gradient(135deg,#c9a84c,#e8c97a); color:#0a0906">A</div>
           <div>
             <div class="text-sm" style="color:#f0ead6">Admin</div>
             <div class="text-xs" style="color:#6b6555">admin@nuvora.id</div>
           </div>
         </div>
+        <!-- Tombol logout -->
+        <button @click="logout"
+                class="w-full py-2 rounded-sm text-xs tracking-widest uppercase transition-colors"
+                style="border:1px solid rgba(201,168,76,0.2); color:#6b6555"
+                @mouseenter="e => e.target.style.color='#c9a84c'"
+                @mouseleave="e => e.target.style.color='#6b6555'">
+          Keluar
+        </button>
       </div>
     </aside>
 
@@ -132,6 +139,15 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter() 
+
+const logout = () => {
+  // logout 
+  localStorage.removeItem('user_id')
+  router.push('/login')
+}
 
 const navItems = [
   { icon: '📊', label: 'Dashboard', active: true },
