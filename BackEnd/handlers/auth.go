@@ -66,14 +66,14 @@ func Login(c *gin.Context) {
 		return
 	}
 	
-// get user by email
+	// get user by email
 	var user models.User
 	err := database.DB.Where("email = ?", input.Email).First(&user).Error
 	if err != nil {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
 		return
 	}
-// hasd password 
+	// hash password 
 	if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(input.Password)); err != nil {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid email or password"})
 		return
@@ -88,4 +88,14 @@ func Login(c *gin.Context) {
             "email": user.Email,
         },
     })
+}
+
+func Logout(c *gin.Context) {
+	// Di sini kita hanya mengembalikan pesan logout berhasil
+	c.JSON(http.StatusOK, gin.H{"message": "Logout berhasil"})
+
+	if err := c.Request.ParseForm(); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request"})
+		return
+	}
 }

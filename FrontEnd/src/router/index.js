@@ -4,18 +4,21 @@ import Login from '../pages/Login.vue'
 import Register from '../pages/Register.vue'
 
 const routes = [{
-        path: '/',
-        component: Dashboard,
-        meta: { requiresAuth: true } // ← halaman yang butuh login
-    },
-    {
         path: '/login',
-        component: Login
+        name: 'login',
+        component: Login,
+
     },
     {
         path: '/register',
         name: 'Register',
         component: Register
+    },
+    {
+        path: '/',
+        name: 'Dashboard',
+        component: Dashboard,
+        meta: { requiresAuth: true },
     },
 ]
 
