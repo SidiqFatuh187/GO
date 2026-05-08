@@ -19,6 +19,7 @@ func Setup(r *gin.Engine) {
 		{
 			auth.POST("/register", handlers.Register)
 			auth.POST("/login", handlers.Login)
+			auth.POST("/logout", handlers.Logout)
 		}
 	}
 }
